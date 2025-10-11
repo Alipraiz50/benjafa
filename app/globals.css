@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Force white background regardless of system dark mode */
+    --background: #ffffff;
+    --foreground: #171717;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* -----------------------------
+   Typography overrides (scoped)
+   - These rules map the requested font-family, weights and sizes to
+     the existing JSX structure and Tailwind utility classes used
+     across the Personal Information, Linked Bank Accounts, KYC and
+     Security screens. No JS files were modified.
+   ----------------------------- */
+
+:root {
+  --font-means: "Means Web", "Helvetica Neue", Arial, sans-serif;
+  --font-avenir: "Avenir", "Helvetica Neue", Arial, sans-serif;
+  --font-nunito: "Nunito Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Header title (left) - e.g. "Personal Information", "Linked Bank Accounts" */
+div.p-4.bg-white.border-b > button.flex.items-center > span.ml-1.text-sm,
+div.p-4.bg-white.border-b > button.flex.items-center > span {
+  font-family: var(--font-means) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-size: 18px !important;
+  line-height: 140% !important;
+  letter-spacing: -0.02em !important; /* approx -2% */
+  vertical-align: middle !important;
+}
+
+/* Header right action text (right) - e.g. "Edit", "Add" */
+div.p-4.bg-white.border-b > .text-blue-600,
+div.p-4.bg-white.border-b > button.text-sm.text-blue-600 {
+  font-family: var(--font-avenir) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-size: 14px !important;
+  line-height: 140% !important;
+  letter-spacing: -0.02em !important;
+  vertical-align: middle !important;
+}
+
+/* Profile card name & subtitle (used across screens) */
+div.mx-4.mt-4.bg-blue-600 h2,
+div.mx-4.mt-4.bg-blue-600 h2.text-xl {
+  font-family: var(--font-nunito) !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  font-size: 16px !important;
+  line-height: 140% !important;
+  letter-spacing: 0px !important;
+  vertical-align: middle !important;
+}
+div.mx-4.mt-4.bg-blue-600 p {
+  font-family: var(--font-nunito) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-size: 12px !important;
+  line-height: 140% !important;
+  letter-spacing: 0px !important;
+  vertical-align: middle !important;
+}
+
+/* Section headings (h3) e.g. "Basic information", "Address", "Document Verification" */
+.bg-white h3.text-sm.font-semibold.text-gray-700,
+.bg-white h3.text-sm.font-semibold {
+  font-family: var(--font-nunito) !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  font-size: 16px !important;
+  line-height: 140% !important;
+  letter-spacing: 0.002em !important; /* approx 0.2% */
+  vertical-align: middle !important;
+}
+
+/* Menu / item titles that use text-sm + font-medium (GT Bank, First Bank, KYC entries, menu items) */
+.text-sm.font-medium,
+.text-sm.font-medium.text-gray-800,
+.text-sm.font-medium.text-gray-700 {
+  font-family: var(--font-nunito) !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  font-size: 16px !important;
+  line-height: 140% !important;
+  letter-spacing: 0.002em !important;
+  vertical-align: middle !important;
+}
+
+/* Smaller descriptive text (e.g. "Savings ****4625", "Saved", subtitles) */
+.text-xs.text-gray-500,
+.text-xs.text-blue-100,
+.text-xs.text-gray-500.mt-1,
+.text-xs.text-green-600,
+.text-xs.text-gray-500 {
+  font-family: var(--font-nunito) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-size: 14px !important; /* user requested 14px for many subtitle items */
+  line-height: 140% !important;
+  letter-spacing: 0px !important;
+  vertical-align: middle !important;
+}
+
+/* Input labels (First Name, Last Name, Email Address, Phone Number, Date of Birth, Address fields) */
+label.text-xs.text-gray-500.mb-1.block,
+label.text-xs.text-gray-500.mb-1.block {
+  font-family: var(--font-nunito) !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  font-size: 14px !important;
+  line-height: 140% !important;
+  letter-spacing: 0px !important;
+  vertical-align: bottom !important;
+}
+
+/* Input values / placeholders (the visible text inside read-only inputs) */
+input.flex-1.outline-none.text-sm,
+input.flex-1.text-sm {
+  font-family: var(--font-nunito) !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  font-size: 14px !important;
+  line-height: 140% !important;
+  letter-spacing: 0px !important;
+  vertical-align: middle !important;
+}
+
+/* Buttons (primary & secondary) - Edit/Add button text */
+button.w-full.py-3.rounded-lg.font-medium,
+button.w-full.py-3.rounded-lg.font-medium > * {
+  font-family: var(--font-nunito) !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  font-size: 16px !important;
+  line-height: 140% !important;
+  letter-spacing: 0.002em !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+/* Ensure small utility links like Remove (text-xs text-red-500) are readable */
+button.text-xs.text-red-500,
+.text-xs.text-red-500 {
+  font-family: var(--font-nunito) !important;
+  font-weight: 400 !important;
+  font-size: 14px !important;
+}
